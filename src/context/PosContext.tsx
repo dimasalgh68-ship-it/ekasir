@@ -52,10 +52,13 @@ function loadInitialData(): PersistedPosData {
         mergedSettings.kqrisDefaultProvider = seed.settings.kqrisDefaultProvider;
       }
     }
+    const products = parsed.products?.length ? parsed.products : seed.products;
+    const categories = parsed.categories?.length ? parsed.categories : seed.categories;
+    const customers = parsed.customers?.length ? parsed.customers : seed.customers;
     return {
-      products: parsed.products ?? seed.products,
-      categories: parsed.categories ?? seed.categories,
-      customers: parsed.customers ?? seed.customers,
+      products,
+      categories,
+      customers,
       transactions: parsed.transactions ?? seed.transactions,
       customerOrders: parsed.customerOrders ?? seed.customerOrders,
       heldOrders: parsed.heldOrders ?? seed.heldOrders,
